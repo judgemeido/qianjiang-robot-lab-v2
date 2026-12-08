@@ -7,8 +7,19 @@
     "dev": "vite --port 5175",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview --port 4175"
+    "preview": "vite preview --port 4175",
+    "bake:sprites": "node scripts/bake-3d-sprites.mjs"
   },
-  "dependencies": { "react": "^19.1.0", "react-dom": "^19.1.0" },
-  "devDependencies": { "@vitejs/plugin-react": "^4.4.1", "vite": "^6.2.0", "typescript": "^5.8.2", "@types/react": "^19.1.0", "@types/react-dom": "^19.1.0" }
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "three": "^0.187.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
 }

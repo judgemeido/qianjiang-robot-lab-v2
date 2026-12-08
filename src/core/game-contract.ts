@@ -1,0 +1,15 @@
+export type GameId = 'qiantang-parkour' | 'wulin-kungfu' | 'huanglong-soccer' | 'hubin-guidedog' | 'qiantang-battery' | 'feilai-climb' | 'yunhe-pingpong' | 'xianghu-gait';
+export type ThemeMode = 'light' | 'dark';
+export type TelemetryStatus = 'normal' | 'active' | 'warn' | 'critical';
+export interface TelemetryMetric { id: string; label: string; enLabel: string; value: string; unit?: string; ratio?: number; status?: TelemetryStatus }
+export interface ControlToggleSpec { id: string; label: string; enLabel: string; active: boolean; description: string; badge?: string }
+export interface ParamSliderSpec { id: string; label: string; enLabel: string; min: number; max: number; step: number; value: number; unit: string; hint?: string }
+export interface ActionButtonSpec { id: string; label: string; hotkey?: string; primary?: boolean; active?: boolean }
+export interface LevelSpec { index: number; code: string; title: string; scenario: string; goal: string; scienceFocus: string }
+export interface ScienceInsightCard { principleName: string; hangzhouCase: string; whatYouObserved: string; formulaOrRule: string; codexId: string }
+export interface ExperimentResult { levelIndex: number; passed: boolean; stars: 0 | 1 | 2 | 3; score: number; headline: string; summary: string; metrics: { label: string; value: string; status?: TelemetryStatus }[]; insightCard: ScienceInsightCard }
+export interface GameMeta { id: GameId; number: string; code: string; name: string; enTitle: string; hangzhouAnchor: string; robotName: string; gameplayGenre: string; scienceTopic: string; coreQuestion: string; controlGroupDesc: string; controlsHint: string; levels: [LevelSpec, LevelSpec, LevelSpec]; codexIds: [string, string, string] }
+export interface AudioSynthAPI { click(): void; switch(): void; servo(pitch?: number): void; bounce(intensity?: number): void; parry(perfect?: boolean): void; impact(power?: number): void; warn(): void; success(): void; tone(freq: number, dur?: number, type?: OscillatorType, gain?: number): void; setMuted(m: boolean): void; isMuted(): boolean }
+export interface GameHostAPI { getTheme(): ThemeMode; getLevel(): number; isPaused(): boolean; isPhysicsOverlay(): boolean; audio: AudioSynthAPI; setObjective(text: string): void; setTelemetry(metrics: TelemetryMetric[]): void; updateTelemetry(id: string, patch: Partial<Omit<TelemetryMetric, 'id'>>): void; setControlToggles(toggles: ControlToggleSpec[], onChange: (id: string, active: boolean) => void): void; setParamSliders(sliders: ParamSliderSpec[], onChange: (id: string, value: number) => void): void; setQuickActions(actions: ActionButtonSpec[], onTrigger: (id: string) => void): void; pushNotice(text: string, tag?: string): void; completeExperiment(result: ExperimentResult): void; unlockCodex(codexId: string): void; openCodex(codexId?: string): void }
+export interface GameInstance { destroy(): void; setLevel(levelIndex: number): void; restart(): void; setPaused(paused: boolean): void; setPhysicsOverlay(enabled: boolean): void; setTheme(theme: ThemeMode): void }
+export interface GameModule { meta: GameMeta; mount(hostEl: HTMLElement, api: GameHostAPI): GameInstance }

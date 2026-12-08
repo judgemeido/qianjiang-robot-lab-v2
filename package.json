@@ -1,0 +1,14 @@
+{
+  "name": "qianjiang-robot-lab-v2",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5175",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --port 4175"
+  },
+  "dependencies": { "react": "^19.1.0", "react-dom": "^19.1.0" },
+  "devDependencies": { "@vitejs/plugin-react": "^4.4.1", "vite": "^6.2.0", "typescript": "^5.8.2", "@types/react": "^19.1.0", "@types/react-dom": "^19.1.0" }
+}

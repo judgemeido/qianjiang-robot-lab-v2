@@ -1,0 +1,29 @@
+@font-face {
+  font-family: 'Saira'; src: url('/fonts/Saira.ttf') format('truetype');
+  font-stretch: 50% 125%; font-weight: 100 900; font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --ef-paper: #F2F4F3; --ef-board: #FFFFFF; --ef-panel: #E8ECEA;
+  --ef-ink: #161616; --ef-muted: #555B59;
+  --ef-line: rgba(22,22,22,.14); --ef-line-strong: rgba(22,22,22,.34);
+  --ef-signal: #FFFA00; --ef-signal-ink: #161616; --ef-trace: #161616;
+  --ef-danger: #DC2626; --ef-magenta: #E5007D; --ef-mint: #A9D8BD;
+  --ef-cut: 10px; --ef-cut-small: 6px;
+  --ef-ease-snap: cubic-bezier(.16,1,.3,1); --ef-ease-mech: cubic-bezier(.7,0,.2,1);
+  --ef-ease: cubic-bezier(.2,.7,.1,1);
+  font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  color: var(--ef-ink); background: var(--ef-paper); scrollbar-gutter: stable;
+}
+:root[data-ef-theme="dark"] {
+  color-scheme: dark;
+  --ef-paper: #181A1B; --ef-board: #212426; --ef-panel: #282C2F;
+  --ef-ink: #EDEDED; --ef-muted: #9DA4A8;
+  --ef-line: rgba(237,237,237,.14); --ef-line-strong: rgba(237,237,237,.32);
+  --ef-trace: #FFFA00;
+}
+* { box-sizing: border-box; border-radius: 0 !important; }
+html { color-scheme: light; color-scheme: light dark; }
+html[data-ef-theme="dark"] { color-scheme: dark; }
+body { margin: 0; min-width: 320px; min-height: 100dvh; background: var(--ef-paper); color: var(--ef-ink); }
+button, input { font: inherit; }
